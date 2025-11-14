@@ -1,0 +1,38 @@
+""" Eu queria criar um arquivo, mas sou incapaz"""
+
+""" Primeiro crie uma clase """
+class CB:
+    # defina uma função = dados pessoais
+    def __init__(self, nome, idade, cpf, dinheiro):
+        self.nome = nome
+        self.idade = idade
+        self.cpf = cpf
+        self.dinheiro = dinheiro
+    # self é semelhant a this do java
+    
+    def coloca(self, quanto):
+        self.dinheiro += quanto
+        print(f"Coloquei {quanto} dinheiro")
+
+    def tira(self, quanto):
+        if quanto <= self.dinheiro:
+            self.dinheiro -= quanto
+            print(f"Tirei {quanto} dinheiro")
+        else:
+            print(" Não tem dinheiro suficiente ")
+
+    def mostra(self):
+        print(self.nome, self.idade, self.cpf, "Dinheiro: ", self.dinheiro)
+
+nome = input("Nome: ")
+idade = input("Idade: ")
+cpf = input("CPF: ")
+dinheiro = float(input("Dinheiro: "))
+
+c = Conta(nome, idade, cpf, dinheiro)
+c.mostra()
+
+c.coloca(float(input("Coloca quanto?R: ")))
+c.tira(float(input("quanto saquar?R: ")))
+
+c.mostra()
